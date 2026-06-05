@@ -1,7 +1,7 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-package p3q
+package starkfri
 
 import (
 	"github.com/luxfi/precompile/contract"
@@ -11,15 +11,15 @@ import (
 
 var _ contract.Configurator = &configurator{}
 
-const ConfigKey = "p3qVerify"
+const ConfigKey = "starkfriVerify"
 
 type configurator struct{}
 
 func init() {
 	if err := modules.RegisterModule(modules.Module{
 		ConfigKey:    ConfigKey,
-		Address:      ContractP3QVerifyAddress,
-		Contract:     P3QVerifyPrecompile,
+		Address:      ContractStarkFRIVerifyAddress,
+		Contract:     StarkFRIVerifyPrecompile,
 		Configurator: &configurator{},
 	}); err != nil {
 		panic(err)
@@ -37,7 +37,7 @@ func (*configurator) Configure(
 	return nil
 }
 
-// Config is the precompileconfig.Config for the P3Q strict-PQ STARK
+// Config is the precompileconfig.Config for the strict-PQ STARK-FRI
 // verify precompile.
 type Config struct {
 	Upgrade precompileconfig.Upgrade `json:"upgrade"`
